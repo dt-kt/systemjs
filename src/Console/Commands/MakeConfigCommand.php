@@ -34,7 +34,7 @@ class MakeConfigCommand extends Command
      */
     public function handle()
     {
-        $config = dispatch_now(new MakeConfigJob());
+        $config = dispatch_sync(new MakeConfigJob());
         $path = public_path('systemjs/config.js');
         File::makeDirectory(dirname($path), 0777, true, true);
         file_put_contents($path, $config);
